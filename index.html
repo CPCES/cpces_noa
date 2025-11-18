@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulario de Preguntas - Encuentro NOA</title>
+    <style>
+        /* Variables y Base */
+        :root {
+            --color-primary: #33458d; /* Azul oscuro para botones principales */
+            --color-secondary: #fcd34d; /* Amarillo para botón secundario */
+            --color-text-dark: #374151; /* Texto oscuro */
+            --color-background: #f3f4f6; /* Fondo claro */
+            --color-border: #d1d5db; /* Borde suave */
+            --spacing-l: 1.5rem;
+            --spacing-m: 1rem;
+        }
+
+        /* 1. LAYOUT PRINCIPAL (Mobile First) */
+        body {
+            font-family: 'Inter', sans-serif;
+            /* Fallback color mientras carga la imagen */
+            background-color: var(--color-background);
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+            padding: var(--spacing-l);
+            margin: 0;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Fondo full-screen con la imagen bg.jpg.
+           Usa pseudo-elemento para evitar que el contenido interfiera y permite overlay si se necesita. */
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            background: url('./bg.jpg') center center / cover no-repeat;
+            /* Suaviza y asegura buena visualización en pantallas grandes */
+            transform: translateZ(0);
+            will-change: transform;
+        }
+
+        /* Opcional (velo para contraste):
+           Descomenta este bloque si quieres aclarar el fondo.
+           body::after {
+               content: "";
+               position: fixed;
+               inset: 0;
+               background: rgba(255,255,255,0.35);
+               z-index: -1;
+           }
+        */
+
+        .form-container {
+            width: 100%;
+            background-color: white;
+            padding: var(--spacing-l);
+            border-radius: 1rem;
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+            margin-top: 20px;
+            margin-bottom: 20px;
+        }
+
+        /* 2. RESPONSIVE para Desktop */
+        @media (min-width: 640px) {
+            .form-container {
+                max-width: 500px;
+                padding: 30px;
+            }
+        }
+
+        /* 3. TIPOGRAFÍA Y ETIQUETAS */
+        .form-header h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--color-text-dark);
+            margin-bottom: var(--spacing-m);
+        }
+
+        label {
+            display: block;
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--color-text-dark);
+            margin-bottom: 0.25rem;
+        }
+
+        .required {
+            color: #ef4444; /* Rojo */
+        }
+
+        /* 4. CAMPOS DE INPUT */
+        .form-group {
+            margin-bottom: var(--spacing-l);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+        }
+
+        input[type="text"],
+        textarea {
+            width: 100%;
+            padding: var(--spacing-m);
+            border: 1px solid var(--color-border);
+            border-radius: 0.5rem;
+            transition: border-color 0.2s, box-shadow 0.2s;
+            box-sizing: border-box; /* Importante para el padding */
+        }
+
+        input[type="text"]:focus,
+        textarea:focus {
+            border-color: var(--color-primary);
+            box-shadow: 0 0 0 2px rgba(30, 64, 175, 0.2);
+            outline: none;
+        }
+
+        /* 5. BOTONES DE CATEGORÍA (BLOQUE) */
+        .category-selection {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            width: 100%;
+        }
+
+        .category-button {
+            display: block;
+            padding: var(--spacing-m);
+            border: 2px solid var(--color-border);
+            border-radius: 0.5rem;
+            background-color: white;
+            color: var(--color-text-dark);
+            text-align: left;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+        }
+
+        .category-button:hover:not(.selected) {
+            background-color: #f9fafb; /* Gris muy claro */
+            border-color: #9ca3af;
+        }
+        
+        /* Estado Seleccionado */
+        .category-button.selected {
+            border-color: var(--color-primary);
+            background-color: #dbeafe; /* Azul muy claro */
+            font-weight: 600;
+            color: var(--color-primary);
+            box-shadow: 0 0 0 2px #33458d;
+        }
+
+        /* 6. BOTONES DE ACCIÓN (Enviar/Nueva Pregunta) */
+        .btn-primary {
+            width: 100%;
+            background-color: #33458d; /* Azul más vibrante */
+            color: white;
+            font-weight: 700;
+            padding: 0.75rem;
+            border-radius: 0.5rem;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.2s, box-shadow 0.2s;
+        }
+
+        .btn-primary:hover {
+            background-color: #202c5a; /* Azul oscuro al pasar el ratón */
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-secondary {
+            width: 100%;
+            background-color: var(--color-secondary);
+            color: var(--color-text-dark);
+            font-weight: 700;
+            padding: 0.75rem;
+            border-radius: 0.5rem;
+            border: none;
+            cursor: pointer;
+            margin-top: var(--spacing-m);
+            transition: background-color 0.2s;
+        }
+
+        .btn-secondary:hover {
+            background-color: #fbbf24; /* Amarillo más oscuro */
+        }
+
+        /* 7. MODAL DE CONFIRMACIÓN */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            pointer-events: none;
+        }
+        
+        .modal.visible {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal-content {
+            background-color: white;
+            padding: var(--spacing-l);
+            border-radius: 0.75rem;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            max-width: 400px;
+            width: 90%;
+            text-align: center;
+        }
+
+        .modal-content h3 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--color-text-dark);
+            margin-bottom: var(--spacing-m);
+        }
+        
+        .modal-content p {
+            color: #6b7280;
+            margin-bottom: var(--spacing-l);
+        }
+
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- MODAL DE CONFIRMACIÓN -->
+    <div id="confirmation-modal" class="modal">
+        <div class="modal-content">
+            <h3>Pregunta Enviada con Éxito</h3>
+            <p>Tu pregunta ha sido registrada. Pronto será revisada por el equipo.</p>
+            <button id="modal-accept-button" class="btn-primary">
+                Aceptar
+            </button>
+        </div>
+    </div>
+
+    <!-- CONTENEDOR PRINCIPAL DEL FORMULARIO -->
+    <div class="form-container">
+        
+        <!-- LOGO Y TÍTULO -->
+        <div class="form-header">
+            <!-- Placeholder de Logo -->
+            <img src="./logo-cpces.png" 
+                 alt="Logo del Evento" 
+                 class="logo"
+                 style="height: 100px; border-radius: 8px;"> 
+            <h1>II Encuentro de Economías Regionales del NOA</h1>
+            <p>Preguntas para panelistas</p>
+        </div>
+
+        <form id="question-form">
+
+            <!-- CAMPO 1: NOMBRE -->
+            <div class="form-group">
+                <label for="nombre">Nombre<span class="required">*</span></label>
+                <input type="text" 
+                       id="nombre" 
+                       name="nombre" 
+                       required 
+                       placeholder="Tu nombre completo">
+            </div>
+
+            <!-- CAMPO 2: BLOQUE (CATEGORÍA) -->
+            <div class="form-group">
+                <label>Bloque<span class="required">*</span></label>
+                <div id="category-selection" class="category-selection">
+                    <!-- Botones de Categoría generados por JS -->
+                </div>
+                <!-- Campo oculto para almacenar la selección -->
+                <input type="hidden" id="bloque" name="bloque" required>
+            </div>
+
+            <!-- CAMPO 3: PREGUNTA -->
+            <div class="form-group">
+                <label for="pregunta">Pregunta<span class="required">*</span></label>
+                <textarea id="pregunta" 
+                          name="pregunta" 
+                          rows="4" 
+                          required 
+                          placeholder="Escribe tu pregunta aquí..."></textarea>
+            </div>
+
+            <!-- BOTÓN DE ENVÍO -->
+            <button type="submit" 
+                    id="submit-button"
+                    class="btn-primary">
+                Enviar pregunta
+            </button>
+            
+        </form>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Reemplaza este valor con tu URL de Web App de Google Apps Script desplegada ("Deploy > New deployment")
+            const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyMNOEUc8okD1lQtlnorWaVzzKngMZFTJ9VccfeQuQuO49DbpGhNy4LBLBYkiM5XtVsQw/exec';
+            const form = document.getElementById('question-form');
+            const bloqueInput = document.getElementById('bloque');
+            const categorySelection = document.getElementById('category-selection');
+            const modal = document.getElementById('confirmation-modal');
+            const modalAcceptButton = document.getElementById('modal-accept-button');
+            const submitButton = document.getElementById('submit-button');
+
+            // --- DATOS DE LOS BLOQUES ---
+            const categories = [
+                "I. Minería",
+                "II. Conversatorio de Ministros de Economías del NOA",
+                "III. Transporte y turismo",
+                "IV. Conversatorio Universidades",
+                "V. Economía del Conocimiento"
+            ];
+            
+            let selectedCategory = null;
+
+            // --- 1. RENDERIZAR BOTONES DE CATEGORÍA ---
+            function renderCategories() {
+                categorySelection.innerHTML = '';
+                categories.forEach(category => {
+                    const button = document.createElement('div');
+                    button.textContent = category;
+                    button.className = 'category-button';
+                    button.dataset.category = category;
+
+                    button.addEventListener('click', () => {
+                        // Limpia la selección previa
+                        document.querySelectorAll('.category-button').forEach(btn => {
+                            btn.classList.remove('selected');
+                        });
+                        
+                        // Selecciona el botón actual
+                        button.classList.add('selected');
+                        selectedCategory = category;
+                        bloqueInput.value = category; // Asigna el valor al campo oculto
+                    });
+
+                    categorySelection.appendChild(button);
+                });
+            }
+
+            // --- 2. MANEJO DEL ENVÍO DEL FORMULARIO ---
+            form.addEventListener('submit', async (e) => {
+                e.preventDefault();
+
+                if (!selectedCategory) {
+                    const originalText = submitButton.textContent;
+                    const originalBg = submitButton.style.backgroundColor;
+                    submitButton.textContent = '¡Debes seleccionar un Bloque!';
+                    submitButton.style.backgroundColor = '#dc2626';
+                    setTimeout(() => {
+                        submitButton.textContent = originalText;
+                        submitButton.style.backgroundColor = originalBg;
+                    }, 2000);
+                    return;
+                }
+
+                // Datos a enviar
+                const payload = {
+                    nombre: form.nombre.value.trim(),
+                    bloque: bloqueInput.value.trim(),
+                    pregunta: form.pregunta.value.trim(),
+                    timestamp: new Date().toISOString()
+                };
+
+                // Estado de envío
+                const originalText = submitButton.textContent;
+                submitButton.textContent = 'Enviando...';
+                submitButton.disabled = true;
+                form.querySelectorAll('input, textarea').forEach(el => el.disabled = true);
+
+                try {
+                    if (!GOOGLE_SCRIPT_URL || GOOGLE_SCRIPT_URL.startsWith('REEMPLAZA_')) {
+                        throw new Error('Falta configurar GOOGLE_SCRIPT_URL');
+                    }
+
+                    // Envío directo POST sin leer respuesta (modo no-cors) para evitar bloqueo CORS.
+                    // doPost en Apps Script debe mantener appendRow y devolver JSON; aunque no podremos leerlo aquí.
+                    await fetch(GOOGLE_SCRIPT_URL, {
+                        method: 'POST',
+                        mode: 'no-cors', // Evita preflight y lectura de respuesta
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify(payload)
+                    });
+
+                    // Asumimos éxito si no lanzó excepción.
+                    submitButton.textContent = 'Enviar Pregunta';
+                    form.style.opacity = '0.5';
+                    modal.classList.add('visible');
+                } catch (err) {
+                    console.error(err);
+                    submitButton.textContent = 'Error. Reintentar';
+                    submitButton.style.backgroundColor = '#dc2626';
+                    form.querySelectorAll('input, textarea').forEach(el => el.disabled = false);
+                    submitButton.disabled = false;
+                    // Restaurar luego de unos segundos
+                    setTimeout(() => {
+                        submitButton.textContent = originalText;
+                        submitButton.style.backgroundColor = '#33458d';
+                    }, 2500);
+                }
+            });
+
+            // --- 3. FUNCIÓN PARA LIMPIAR Y REINICIAR EL ESTADO ---
+            function resetFormAndState() {
+                modal.classList.remove('visible');
+                form.reset();
+                
+                // Limpia la selección de la categoría
+                selectedCategory = null;
+                bloqueInput.value = '';
+                document.querySelectorAll('.category-button').forEach(btn => {
+                    btn.classList.remove('selected');
+                });
+
+                // Restaura la visibilidad y habilitación del formulario
+                form.style.opacity = '1';
+                form.querySelectorAll('input, textarea, button').forEach(el => el.disabled = false);
+            }
+
+            // --- 4. MANEJO DEL BOTÓN 'ACEPTAR' DEL MODAL ---
+            modalAcceptButton.addEventListener('click', resetFormAndState);
+            
+            
+            // Inicializa los botones al cargar
+            renderCategories();
+        });
+    </script>
+</body>
+</html>
