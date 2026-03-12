@@ -102,21 +102,46 @@
             resize: vertical;
         }
 
+
         input[type="text"],
-        textarea {
+        textarea,
+        select {
             width: 100%;
             padding: var(--spacing-m);
             border: 1px solid var(--color-border);
             border-radius: 0.5rem;
             transition: border-color 0.2s, box-shadow 0.2s;
-            box-sizing: border-box; /* Importante para el padding */
+            box-sizing: border-box;
+            font-size: 1rem;
+            background-color: #fff;
+            color: var(--color-text-dark);
+            appearance: none;
+            -webkit-appearance: none;
+            -moz-appearance: none;
         }
 
         input[type="text"]:focus,
-        textarea:focus {
+        textarea:focus,
+        select:focus {
             border-color: var(--color-primary);
             box-shadow: 0 0 0 2px rgba(30, 64, 175, 0.2);
             outline: none;
+        }
+
+        /* Flecha personalizada para select */
+        select {
+            background-image: url('data:image/svg+xml;utf8,<svg fill="%2333458d" height="20" viewBox="0 0 20 20" width="20" xmlns="http://www.w3.org/2000/svg"><path d="M7.293 7.293a1 1 0 011.414 0L10 8.586l1.293-1.293a1 1 0 111.414 1.414l-2 2a1 1 0 01-1.414 0l-2-2a1 1 0 010-1.414z"/></svg>');
+            background-repeat: no-repeat;
+            background-position: right 0.75rem center;
+            background-size: 1.25em;
+            padding-right: 2.5em;
+            cursor: pointer;
+        }
+
+        select:disabled {
+            background-color: #f3f4f6;
+            color: #9ca3af;
+            cursor: not-allowed;
         }
 
         /* 5. BOTONES DE CATEGORÍA (BLOQUE) */
@@ -261,8 +286,8 @@
                  alt="Logo del Evento" 
                  class="logo"
                  style="height: 100px; border-radius: 8px;"> 
-            <h1>II Encuentro de Economías Regionales del NOA</h1>
-            <p>Preguntas para panelistas</p>
+            <h1>Rol de Mujer Contadora en la Educación Financiera</h1>
+            <p>Preguntas:</p>
         </div>
 
         <form id="question-form">
@@ -277,24 +302,87 @@
                        placeholder="Tu nombre completo">
             </div>
 
-            <!-- CAMPO 2: BLOQUE (CATEGORÍA) -->
+
+            <!-- PREGUNTA 1 -->
             <div class="form-group">
-                <label>Bloque<span class="required">*</span></label>
-                <div id="category-selection" class="category-selection">
-                    <!-- Botones de Categoría generados por JS -->
-                </div>
-                <!-- Campo oculto para almacenar la selección -->
-                <input type="hidden" id="bloque" name="bloque" required>
+                <label for="ahorro">Actualmente ahorrás?<span class="required">*</span></label>
+                <select id="ahorro" name="ahorro" required>
+                    <option value="">Selecciona una opción</option>
+                    <option value="Sí, de manera regular">Sí, de manera regular</option>
+                    <option value="A veces">A veces</option>
+                    <option value="Me cuesta ahorrar">Me cuesta ahorrar</option>
+                    <option value="No logro ahorrar">No logro ahorrar</option>
+                </select>
             </div>
 
-            <!-- CAMPO 3: PREGUNTA -->
+            <!-- PREGUNTA 2 -->
             <div class="form-group">
-                <label for="pregunta">Pregunta<span class="required">*</span></label>
-                <textarea id="pregunta" 
-                          name="pregunta" 
-                          rows="4" 
-                          required 
-                          placeholder="Escribe tu pregunta aquí..."></textarea>
+                <label for="invertir">Invertís tu dinero actualmente?<span class="required">*</span></label>
+                <select id="invertir" name="invertir" required>
+                    <option value="">Selecciona una opción</option>
+                    <option value="Si, invierto regularmente">Si, invierto regularmente</option>
+                    <option value="Invierto Ocasionalmente">Invierto Ocasionalmente</option>
+                    <option value="Estoy empezando a informarme">Estoy empezando a informarme</option>
+                    <option value="No invierto">No invierto</option>
+                </select>
+            </div>
+
+            <!-- PREGUNTA 3 -->
+            <div class="form-group">
+                <label for="diversificacion">¿Tenés diversificados tus ahorros e inversiones?<span class="required">*</span></label>
+                <select id="diversificacion" name="diversificacion" required>
+                    <option value="">Selecciona una opción</option>
+                    <option value="Si">Si</option>
+                    <option value="Un poco">Un poco</option>
+                    <option value="No">No</option>
+                    <option value="No estoy segura">No estoy segura</option>
+                </select>
+            </div>
+
+            <!-- PREGUNTA 4 -->
+            <div class="form-group">
+                <label for="finanzas_separadas">¿Tenés separadas las Finanzas Personales de las del Negocio?<span class="required">*</span></label>
+                <select id="finanzas_separadas" name="finanzas_separadas" required>
+                    <option value="">Selecciona una opción</option>
+                    <option value="Si, completamente">Si, completamente</option>
+                    <option value="Parcialmente">Parcialmente</option>
+                    <option value="No, no hace falta.  Todo es mío.">No, no hace falta.  Todo es mío.</option>
+                </select>
+            </div>
+
+            <!-- PREGUNTA 5 -->
+            <div class="form-group">
+                <label for="sentir_numeros">Cuando mirás tus números, ¿qué sentís?<span class="required">*</span></label>
+                <select id="sentir_numeros" name="sentir_numeros" required>
+                    <option value="">Selecciona una opción</option>
+                    <option value="Tranquilidad">Tranquilidad</option>
+                    <option value="Incertidumbre">Incertidumbre</option>
+                    <option value="Desorden">Desorden</option>
+                    <option value="Prefiero no mirarlos">Prefiero no mirarlos</option>
+                </select>
+            </div>
+
+            <!-- PREGUNTA 6 -->
+            <div class="form-group">
+                <label for="cliente_invertir">Cuando un cliente te dice que quiere empezar a invertir en el mercado de capitales, ¿qué es lo primero que pensás?<span class="required">*</span></label>
+                <select id="cliente_invertir" name="cliente_invertir" required>
+                    <option value="">Selecciona una opción</option>
+                    <option value="Ay no, para qué se va a meter en eso.">Ay no, para qué se va a meter en eso.</option>
+                    <option value="Uff, más trabajo y no sé si me lo pagará">Uff, más trabajo y no sé si me lo pagará</option>
+                    <option value="Es necesario aprender">Es necesario aprender</option>
+                </select>
+            </div>
+
+            <!-- PREGUNTA 7 -->
+            <div class="form-group">
+                <label for="delegar">¿Cómo te sentís delegando?<span class="required">*</span></label>
+                <select id="delegar" name="delegar" required>
+                    <option value="">Selecciona una opción</option>
+                    <option value="Intranquila, reviso todo">Intranquila, reviso todo</option>
+                    <option value="Depende en quien">Depende en quien</option>
+                    <option value="Estoy aprendiendo">Estoy aprendiendo</option>
+                    <option value="Delego, tengo mecanismos de control y eso me libera">Delego, tengo mecanismos de control y eso me libera</option>
+                </select>
             </div>
 
             <!-- BOTÓN DE ENVÍO -->
@@ -310,7 +398,7 @@
     <script>
         document.addEventListener('DOMContentLoaded', () => {
             // Reemplaza este valor con tu URL de Web App de Google Apps Script desplegada ("Deploy > New deployment")
-            const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyMNOEUc8okD1lQtlnorWaVzzKngMZFTJ9VccfeQuQuO49DbpGhNy4LBLBYkiM5XtVsQw/exec';
+            const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbycADsnVrNSmGCvV3ku24W8qa-RaOtQTIKWPmzGd1DoFHNTkYinu2u4fIqimFhnI9TujQ/exec';
             const form = document.getElementById('question-form');
             const bloqueInput = document.getElementById('bloque');
             const categorySelection = document.getElementById('category-selection');
@@ -355,26 +443,20 @@
             }
 
             // --- 2. MANEJO DEL ENVÍO DEL FORMULARIO ---
+
             form.addEventListener('submit', async (e) => {
                 e.preventDefault();
-
-                if (!selectedCategory) {
-                    const originalText = submitButton.textContent;
-                    const originalBg = submitButton.style.backgroundColor;
-                    submitButton.textContent = '¡Debes seleccionar un Bloque!';
-                    submitButton.style.backgroundColor = '#dc2626';
-                    setTimeout(() => {
-                        submitButton.textContent = originalText;
-                        submitButton.style.backgroundColor = originalBg;
-                    }, 2000);
-                    return;
-                }
 
                 // Datos a enviar
                 const payload = {
                     nombre: form.nombre.value.trim(),
-                    bloque: bloqueInput.value.trim(),
-                    pregunta: form.pregunta.value.trim(),
+                    ahorro: form.ahorro.value,
+                    invertir: form.invertir.value,
+                    diversificacion: form.diversificacion.value,
+                    finanzas_separadas: form.finanzas_separadas.value,
+                    sentir_numeros: form.sentir_numeros.value,
+                    cliente_invertir: form.cliente_invertir.value,
+                    delegar: form.delegar.value,
                     timestamp: new Date().toISOString()
                 };
 
@@ -382,7 +464,7 @@
                 const originalText = submitButton.textContent;
                 submitButton.textContent = 'Enviando...';
                 submitButton.disabled = true;
-                form.querySelectorAll('input, textarea').forEach(el => el.disabled = true);
+                form.querySelectorAll('input, select').forEach(el => el.disabled = true);
 
                 try {
                     if (!GOOGLE_SCRIPT_URL || GOOGLE_SCRIPT_URL.startsWith('REEMPLAZA_')) {
@@ -390,10 +472,9 @@
                     }
 
                     // Envío directo POST sin leer respuesta (modo no-cors) para evitar bloqueo CORS.
-                    // doPost en Apps Script debe mantener appendRow y devolver JSON; aunque no podremos leerlo aquí.
                     await fetch(GOOGLE_SCRIPT_URL, {
                         method: 'POST',
-                        mode: 'no-cors', // Evita preflight y lectura de respuesta
+                        mode: 'no-cors',
                         headers: {
                             'Content-Type': 'application/json'
                         },
@@ -408,9 +489,8 @@
                     console.error(err);
                     submitButton.textContent = 'Error. Reintentar';
                     submitButton.style.backgroundColor = '#dc2626';
-                    form.querySelectorAll('input, textarea').forEach(el => el.disabled = false);
+                    form.querySelectorAll('input, select').forEach(el => el.disabled = false);
                     submitButton.disabled = false;
-                    // Restaurar luego de unos segundos
                     setTimeout(() => {
                         submitButton.textContent = originalText;
                         submitButton.style.backgroundColor = '#33458d';
@@ -422,25 +502,16 @@
             function resetFormAndState() {
                 modal.classList.remove('visible');
                 form.reset();
-                
-                // Limpia la selección de la categoría
-                selectedCategory = null;
-                bloqueInput.value = '';
-                document.querySelectorAll('.category-button').forEach(btn => {
-                    btn.classList.remove('selected');
-                });
-
                 // Restaura la visibilidad y habilitación del formulario
                 form.style.opacity = '1';
-                form.querySelectorAll('input, textarea, button').forEach(el => el.disabled = false);
+                form.querySelectorAll('input, select, button').forEach(el => el.disabled = false);
             }
 
             // --- 4. MANEJO DEL BOTÓN 'ACEPTAR' DEL MODAL ---
             modalAcceptButton.addEventListener('click', resetFormAndState);
             
             
-            // Inicializa los botones al cargar
-            renderCategories();
+            // Ya no se usan categorías, no hace falta inicializar nada
         });
     </script>
 </body>
